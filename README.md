@@ -141,6 +141,22 @@ The bot is configured via a Google Spreadsheet with several worksheets:
 - **All Markets**: Database of all markets on Polymarket
 - **Hyperparameters**: Configuration parameters for the trading logic
 
+### US / Sports Market Support
+
+Polymarket's availability differs by region. In some regions (including the US), access to many non-sports markets is restricted.
+
+This repo includes a Gamma-based market discovery path for sports markets:
+
+- List sports markets: `uv run python fetch_sports_markets.py`
+- Safe end-to-end trade test (supports `DRY_RUN=1`): `uv run python test_trade.py`
+
+Relevant env vars (see `.env.example`):
+
+- `ENABLE_SPORTS_MARKETS=1` to enable sports market discovery
+- `US_SPORTS_ONLY=1` to restrict discovery to the known US-available sports set
+- `TEST_MODE=1` to cap order sizes to `$1` in `PolymarketClient.create_order`
+- `MAX_TRADE_SIZE`, `MAX_POSITION_SIZE`, `MAX_TOTAL_EXPOSURE` for additional risk caps
+
 
 ## Poly Merger
 
